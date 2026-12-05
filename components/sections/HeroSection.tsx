@@ -14,34 +14,39 @@ export function HeroSection() {
     return () => clearTimeout(t)
   }, [])
 
-  return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-32 md:pt-40">
+  const fade = (delay: number) => ({
+    opacity: mounted ? 1 : 0,
+    transition: `opacity 0.8s var(--ease-out) ${delay}ms`,
+  })
 
-      {/* ── Background ── */}
+  return (
+    <section className="relative overflow-hidden px-6 pb-20 pt-32 md:pb-24 md:pt-44">
+
+      {/* ── Background: course grid, lane lines, a slanted slab behind the panel ── */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="hero-grid absolute inset-0" />
+        <div className="hero-lanes absolute inset-y-0 right-0 hidden w-[58%] lg:block" />
         <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
+          className="hero-slab absolute -right-[6%] bottom-0 top-[22%] hidden w-[40%] lg:block"
         />
         <div
-          className="absolute left-1/4 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full"
+          className="absolute left-1/4 top-0 h-[620px] w-[620px] -translate-x-1/2 rounded-full"
           style={{ background: 'radial-gradient(circle, rgba(234,179,8,0.08) 0%, transparent 65%)' }}
+        />
+        {/* fade into the next section */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-32"
+          style={{ background: 'linear-gradient(to bottom, transparent, var(--bg-base))' }}
         />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="grid grid-cols-1 items-end gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
 
           {/* ── Left: copy ── */}
           <div>
             {/* Eyebrow badge */}
-            <div
-              className="eyebrow mb-8 transition-all duration-700"
-              style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(16px)' }}
-            >
+            <div className="eyebrow mb-9" style={fade(0)}>
               Warriors League Africa
               <span style={{ opacity: 0.3 }}>·</span>
               <span className="flex items-center gap-2">
@@ -50,24 +55,30 @@ export function HeroSection() {
               </span>
             </div>
 
-            {/* Headline - copy unchanged, new display treatment */}
-            <div
-              className="mb-6 transition-all duration-700 delay-100"
-              style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(24px)' }}
-            >
+            {/* Headline - copy unchanged. Each line wipes in along the lean angle. */}
+            <div className="mb-8">
               <h1
-                className="font-display font-black"
+                className="font-display reveal-wipe font-black"
                 style={{
+                  ['--d' as string]: '150ms',
                   fontSize: 'clamp(3rem, 8vw, 6.5rem)',
+                  whiteSpace: 'nowrap',
                   WebkitTextStroke: '1.5px var(--text-primary)',
                   color: 'transparent',
+                  lineHeight: 0.95,
                 }}
               >
                 Africa&apos;s
               </h1>
               <h1
-                className="font-display font-black"
-                style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', color: 'var(--color-gold)' }}
+                className="font-display reveal-wipe font-black"
+                style={{
+                  ['--d' as string]: '380ms',
+                  fontSize: 'clamp(3rem, 8vw, 6.5rem)',
+                  whiteSpace: 'nowrap',
+                  color: 'var(--color-gold)',
+                  lineHeight: 0.95,
+                }}
               >
                 Warrior League
               </h1>
@@ -75,12 +86,8 @@ export function HeroSection() {
 
             {/* Sub-headline - the human story. Copy unchanged. */}
             <p
-              className="mb-10 max-w-xl text-base leading-relaxed transition-all duration-700 delay-300 md:text-lg"
-              style={{
-                color: 'var(--text-secondary)',
-                opacity: mounted ? 1 : 0,
-                transform: mounted ? 'translateY(0)' : 'translateY(24px)',
-              }}
+              className="mb-11 max-w-xl text-base leading-[1.75] md:text-lg"
+              style={{ color: 'var(--text-secondary)', ...fade(600) }}
             >
               Every athlete who&apos;s ever been told they&apos;re too old, too slow, or too far
               from the spotlight to make it - this is where they prove it wrong. We&apos;re
@@ -88,13 +95,10 @@ export function HeroSection() {
             </p>
 
             {/* CTAs */}
-            <div
-              className="flex flex-col gap-3 transition-all duration-700 delay-[450ms] sm:flex-row"
-              style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(24px)' }}
-            >
+            <div className="flex flex-col gap-4 sm:flex-row sm:gap-8" style={fade(760)}>
               <Link href="/investors" className="btn-shear btn-shear-gold group">
                 View Investment Case
-                <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRight size={16} />
               </Link>
               <a href="/franchises" className="btn-ghost-shear">
                 View All Franchises
@@ -103,76 +107,76 @@ export function HeroSection() {
 
             {/* Legal badge */}
             <div
-              className="mt-10 flex items-center gap-2 text-[11px] transition-all duration-700 delay-[700ms]"
-              style={{ color: 'var(--text-faint)', opacity: mounted ? 1 : 0 }}
+              className="font-mono mt-12 flex items-center gap-2 text-[0.68rem] tracking-[0.04em]"
+              style={{ color: 'var(--text-faint)', ...fade(950) }}
             >
               <ShieldCheck size={12} style={{ color: 'var(--color-gold-deeper)' }} />
               {COMPANY.name} · {COMPANY.rc}
             </div>
           </div>
 
-          {/* ── Right: NNW flagship card ── */}
-          <div
-            className="transition-all duration-700 delay-500"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transform: mounted ? 'translateY(0)' : 'translateY(24px)',
-              background: 'var(--bg-surface)',
-              border: '1px solid var(--line)',
-              padding: '1.75rem',
-            }}
-          >
-            <div className="font-mono mb-3 flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.08em]" style={{ color: 'var(--text-green)' }}>
-              <span className="dot-live" />
-              Flagship Franchise — Live
-            </div>
-            <h3 className="font-display mb-1.5 text-2xl font-black" style={{ color: 'var(--text-primary)' }}>
-              NNW — Nigeria
-            </h3>
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              {nnw.name}: six geopolitical zones, one Grand Finale.
-            </p>
+          {/* ── Right: NNW flagship panel ── */}
+          <div className="relative pt-4" style={fade(500)}>
+            <div className="panel px-7 pb-7 pt-10" style={{ background: 'color-mix(in srgb, var(--bg-base) 82%, transparent)', backdropFilter: 'blur(6px)' }}>
+              <span className="tag tag-green panel-tab">
+                <span className="dot-live" />
+                Flagship Franchise — Live
+              </span>
 
-            {/* Zone bar */}
-            <div className="mt-4 flex gap-1" aria-hidden="true">
-              {Array.from({ length: NNW_SEASON_1.zoneCount }).map((_, i) => (
-                <div key={i} className="h-[5px] flex-1" style={{ background: 'var(--color-gold)' }} />
-              ))}
-            </div>
+              <h3 className="font-display mb-2 text-3xl font-black md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+                NNW — Nigeria
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {nnw.name}: six geopolitical zones, one Grand Finale.
+              </p>
 
-            {/* Stat row */}
-            <div
-              className="font-mono mt-4 flex justify-between gap-2 pt-4 text-[0.66rem] uppercase tracking-[0.04em]"
-              style={{ borderTop: '1px solid var(--line)', color: 'var(--text-secondary)' }}
-            >
-              <div>
-                <b className="font-display block text-lg font-black" style={{ color: 'var(--text-primary)' }}>
-                  {NNW_SEASON_1.zoneCount}
-                </b>
-                Zones
+              {/* Zone bar - one slanted segment per zone, filling in sequence */}
+              <div className="mt-6 flex gap-2" aria-hidden="true">
+                {Array.from({ length: NNW_SEASON_1.zoneCount }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="zone-seg h-[7px] flex-1"
+                    style={{ ['--i' as string]: i, background: 'var(--color-gold)' }}
+                  />
+                ))}
               </div>
-              <div>
-                <b className="font-display block text-lg font-black" style={{ color: 'var(--text-primary)' }}>
-                  {NNW_SEASON_1.totalContestants}
-                </b>
-                Contestants
-              </div>
-              <div>
-                <b className="font-display block text-lg font-black" style={{ color: 'var(--text-primary)' }}>
-                  {NNW_SEASON_1.grandFinaleFinalists}
-                </b>
-                Finalists
-              </div>
-            </div>
 
-            <a
-              href={nnw.url ?? undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shear btn-shear-green mt-5 w-full"
-            >
-              Visit NNW Website <ArrowUpRight size={14} />
-            </a>
+              {/* Stat row */}
+              <div
+                className="font-mono mt-6 flex items-stretch justify-between gap-4 pt-5 text-[0.64rem] uppercase tracking-[0.12em]"
+                style={{ borderTop: '1px solid var(--line)', color: 'var(--text-secondary)' }}
+              >
+                <div>
+                  <b className="font-display mb-1 block text-3xl font-black leading-none tracking-normal" style={{ color: 'var(--text-primary)' }}>
+                    {NNW_SEASON_1.zoneCount}
+                  </b>
+                  Zones
+                </div>
+                <span aria-hidden="true" className="w-px self-stretch" style={{ background: 'var(--line-strong)', transform: 'skewX(var(--lean))' }} />
+                <div>
+                  <b className="font-display mb-1 block text-3xl font-black leading-none tracking-normal" style={{ color: 'var(--text-primary)' }}>
+                    {NNW_SEASON_1.totalContestants}
+                  </b>
+                  Contestants
+                </div>
+                <span aria-hidden="true" className="w-px self-stretch" style={{ background: 'var(--line-strong)', transform: 'skewX(var(--lean))' }} />
+                <div>
+                  <b className="font-display mb-1 block text-3xl font-black leading-none tracking-normal" style={{ color: 'var(--text-primary)' }}>
+                    {NNW_SEASON_1.grandFinaleFinalists}
+                  </b>
+                  Finalists
+                </div>
+              </div>
+
+              <a
+                href={nnw.url ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shear btn-shear-green mt-7 w-full"
+              >
+                Visit NNW Website <ArrowUpRight size={14} />
+              </a>
+            </div>
           </div>
 
         </div>

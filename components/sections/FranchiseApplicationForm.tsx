@@ -65,7 +65,7 @@ export function FranchiseApplicationForm() {
 
   if (sent) {
     return (
-      <div className="card-gold flex min-h-[420px] flex-col items-center justify-center p-10 text-center">
+      <div className="panel panel-gold flex min-h-[420px] flex-col items-center justify-center p-10 text-center">
         <CheckCircle size={48} className="mb-6" style={{ color: 'var(--text-gold)' }} strokeWidth={1.5} />
         <h3 className="mb-3 font-display text-2xl font-black" style={{ color: 'var(--text-primary)' }}>
           Application Received
@@ -87,16 +87,16 @@ export function FranchiseApplicationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card p-8">
+    <form onSubmit={handleSubmit} className="panel p-8 md:p-10">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="name" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Full Name
           </label>
           <input id="name" name="name" type="text" required placeholder="Your name" className="input-base" />
         </div>
         <div>
-          <label htmlFor="email" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="email" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Email Address
           </label>
           <input id="email" name="email" type="email" required placeholder="you@company.com" className="input-base" />
@@ -105,7 +105,7 @@ export function FranchiseApplicationForm() {
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="market" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="market" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Target Country / Market
           </label>
           <select id="market" name="market" required defaultValue="" className="input-base">
@@ -114,7 +114,7 @@ export function FranchiseApplicationForm() {
           </select>
         </div>
         <div>
-          <label htmlFor="org" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="org" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Organization <span className="normal-case font-normal" style={{ color: 'var(--text-faint)' }}>(optional)</span>
           </label>
           <input id="org" name="org" type="text" placeholder="Company or entity" className="input-base" />
@@ -123,7 +123,7 @@ export function FranchiseApplicationForm() {
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="experience" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="experience" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Live Sport / Events Experience
           </label>
           <select id="experience" name="experience" required defaultValue="" className="input-base">
@@ -132,7 +132,7 @@ export function FranchiseApplicationForm() {
           </select>
         </div>
         <div>
-          <label htmlFor="capital" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <label htmlFor="capital" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Estimated Capital Capacity
           </label>
           <select id="capital" name="capital" defaultValue="" className="input-base">
@@ -143,7 +143,7 @@ export function FranchiseApplicationForm() {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="message" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="message" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Market &amp; Operating Plan
         </label>
         <textarea
@@ -156,7 +156,7 @@ export function FranchiseApplicationForm() {
       <button
         type="submit"
         disabled={loading}
-        className="btn-shear btn-shear-green mt-6 w-full disabled:opacity-60"
+        className="btn-shear btn-shear-green mt-8 w-full"
       >
         {loading ? 'Submitting…' : (<>Submit Franchise Application <ArrowUpRight size={16} /></>)}
       </button>

@@ -107,13 +107,11 @@ export default function InvestorContactForm() {
               { Icon: Phone, label: 'Call', value: COMPANY.phone, href: COMPANY.phoneHref },
               { Icon: MapPin, label: 'Location', value: 'Asaba, Delta State, Nigeria', href: null },
             ].map(({ Icon, label, value, href }) => (
-              <div key={label} className="p-6"
-                style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}>
-                <div className="mb-4 flex h-11 w-11 items-center justify-center"
-                  style={{ background: 'var(--bg-gold-tint-2)', border: '1px solid var(--border-gold)' }}>
-                  <Icon size={20} style={{ color: 'var(--text-gold)' }} />
+              <div key={label} className="panel panel-gold p-6">
+                <div className="icon-tile mb-5 h-12 w-12">
+                  <Icon size={20} />
                 </div>
-                <p className="font-mono mb-1.5 text-[0.64rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-gold)' }}>{label}</p>
+                <p className="font-mono mb-1.5 text-[0.64rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-gold)' }}>{label}</p>
                 {href ? (
                   <a href={href} className="text-sm transition-colors hover:underline" style={{ color: 'var(--text-primary)' }}>
                     {value}
@@ -127,11 +125,9 @@ export default function InvestorContactForm() {
 
           {/* Form / success */}
           {submitted ? (
-            <div className="p-16 flex flex-col items-center text-center gap-4 mb-12"
-              style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
-              <div className="flex h-16 w-16 items-center justify-center"
-                style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}>
-                <CheckCircle2 size={32} style={{ color: 'var(--text-gold)' }} />
+            <div className="panel p-16 flex flex-col items-center text-center gap-4 mb-12">
+              <div className="icon-tile h-16 w-16">
+                <CheckCircle2 size={32} />
               </div>
               <div>
                 <h2 className="mb-2 font-display text-2xl font-black" style={{ color: 'var(--text-primary)' }}>Message Sent</h2>
@@ -161,14 +157,14 @@ export default function InvestorContactForm() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
                           Full Name <span style={{ color: 'var(--status-error-text)' }}>*</span>
                         </label>
                         <input type="text" value={formData.name} onChange={set('name')}
                           className="input-base" placeholder="Your full name" />
                       </div>
                       <div>
-                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
                           Email Address <span style={{ color: 'var(--status-error-text)' }}>*</span>
                         </label>
                         <input type="email" value={formData.email} onChange={set('email')}
@@ -178,14 +174,14 @@ export default function InvestorContactForm() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div>
-                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
                           Phone Number
                         </label>
                         <input type="tel" value={formData.phone} onChange={set('phone')}
                           className="input-base" placeholder="+234 800 000 0000" />
                       </div>
                       <div>
-                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+                        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
                           Subject <span style={{ color: 'var(--status-error-text)' }}>*</span>
                         </label>
                         <select
@@ -202,7 +198,7 @@ export default function InvestorContactForm() {
                     </div>
 
                     <div>
-                      <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+                      <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
                         Message <span style={{ color: 'var(--status-error-text)' }}>*</span>
                       </label>
                       <textarea value={formData.message} onChange={set('message')} rows={6}
@@ -251,8 +247,7 @@ export default function InvestorContactForm() {
                 </div>
 
                 {/* Investor note */}
-                <div className="p-6"
-                  style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}>
+                <div className="panel panel-gold p-6">
                   <h3 className="mb-3 font-display text-base font-black" style={{ color: 'var(--text-primary)' }}>Investor Note</h3>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--text-gold-muted)' }}>
                     For urgent investment matters, call us directly. We typically respond to portal messages within one business day.

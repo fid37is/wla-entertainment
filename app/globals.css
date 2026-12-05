@@ -115,6 +115,26 @@
   --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --font-body:    'Inter', system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* Geometry — one lean angle drives every slanted edge on the site (buttons,
+     tags, dividers, zone bars). Change it here and the whole system follows. */
+  --lean:        -12deg;
+  --bracket:     14px;
+  --ease-out:    cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-gate:   cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Ink on brand fills. Black on gold, white on green; kept as tokens so no
+     component needs a literal colour. --color-paper is the WLA off-white used
+     on the green stat band. */
+  --on-gold:     #000000;
+  --on-green:    #FFFFFF;
+  --color-paper: #FEFEF5;
+
+  /* Livery — the gold / green / white slash stripe. Flat colour, hard stops. */
+  --livery: linear-gradient(90deg,
+    var(--color-gold) 0 3.5rem, transparent 3.5rem 4rem,
+    var(--color-green) 4rem 5.5rem, transparent 5.5rem 6rem,
+    var(--line-strong) 6rem 7rem);
 }
 
 /* ─── Dark theme ───────────────────────────────────────────────────────────── */
@@ -196,12 +216,480 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    
   }
 
   .font-display { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.03; }
   .font-mono    { font-family: var(--font-mono); }
   * { box-sizing: border-box; }
+
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: var(--color-gold); color: var(--on-gold); }
+
+  :focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 3px; }
+}
+
+/* ─── Components ───────────────────────────────────────────────────────────────
+   Kept in the components layer (not utilities) so a Tailwind utility on the
+   element — px-4, py-2.5, w-full — still wins over these defaults.            */
+@layer components {
+
+  /* ── Buttons ───────────────────────────────────────────────────────────────
+     Construction: the element is an ordinary rectangle that holds the label; its
+     visible shape is a skewed ::before face, so borders, outlines and fills all
+     follow the lean angle exactly (clip-path would crop any border).
+       solid  — face + inner keyline + grip marks + a trailing slice
+       ghost  — bordered face; a gold line draws along the top edge on hover    */
+  .btn-shear,
+  .btn-ghost-shear {
+    --btn-fill:       var(--color-gold);
+    --btn-fill-hover: var(--color-gold-light);
+    --btn-fg:         var(--on-gold);
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.05rem 1.9rem;
+    border: 0;
+    background: none;
+    color: var(--btn-fg);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.25s var(--ease-out);
+  }
+  .btn-shear:focus-visible,
+  .btn-ghost-shear:focus-visible { outline-offset: 6px; }
+  .btn-shear:disabled,
+  .btn-ghost-shear:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm { padding: 0.8rem 1.6rem; font-size: 0.68rem; gap: 0.6rem; }
+
+  .btn-shear svg,
+  .btn-ghost-shear svg { transition: transform 0.3s var(--ease-out); flex-shrink: 0; }
+  .btn-shear:hover svg,
+  .btn-ghost-shear:hover svg { transform: translate(2px, -2px); }
+
+  /* solid */
+  .btn-shear::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--lean));
+    background:
+      linear-gradient(90deg, var(--btn-fg) 0 2px, transparent 2px 4px, var(--btn-fg) 4px 5px, transparent 5px)
+        16px 50% / 5px 34% no-repeat,
+      linear-gradient(90deg, var(--btn-fill-hover) 50%, var(--btn-fill) 50%)
+        100% 0 / 200% 100% no-repeat;
+    outline: 1px solid color-mix(in srgb, var(--btn-fg) 32%, transparent);
+    outline-offset: -4px;
+    transition: background-position 0.55s var(--ease-gate), transform 0.2s var(--ease-out);
+  }
+  .btn-shear::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -10px;
+    width: 4px;
+    z-index: -1;
+    background: var(--btn-fill);
+    opacity: 0.5;
+    transform: skewX(var(--lean));
+    transition: right 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.35s;
+  }
+  .btn-shear:hover::before { background-position: 22px 50%, 0 0; }
+  .btn-shear:hover::after  { right: -16px; width: 7px; opacity: 1; }
+  .btn-shear:active::before { transform: skewX(var(--lean)) scale(0.985); }
+  /* a full-width button has no room for the trailing slice */
+  .btn-shear.w-full::after { display: none; }
+
+  .btn-shear-gold  { }
+  .btn-shear-green {
+    --btn-fill:       var(--color-green);
+    --btn-fill-hover: var(--color-green-light);
+    --btn-fg:         var(--on-green);
+  }
+
+  /* ghost */
+  .btn-ghost-shear { --btn-fg: var(--text-primary); }
+  .btn-ghost-shear::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--lean));
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(90deg, var(--bg-gold-tint-2) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat;
+    transition: background-position 0.55s var(--ease-gate), border-color 0.25s;
+  }
+  .btn-ghost-shear::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 26px;
+    width: 22px;
+    height: 2px;
+    z-index: -1;
+    background: var(--color-gold);
+    transform: skewX(var(--lean));
+    transition: width 0.5s var(--ease-out);
+  }
+  .btn-ghost-gold { --btn-fg: var(--text-gold); }
+  .btn-ghost-gold::before { border-color: var(--border-gold-strong); }
+  .btn-ghost-shear:hover { color: var(--text-gold); }
+  .btn-ghost-shear:hover::before { border-color: var(--border-gold-strong); background-position: 0 0; }
+  .btn-ghost-shear:hover::after  { width: calc(100% - 52px); }
+
+  /* ── Icon button / icon tile — skewed square housing for an icon ──────────── */
+  .icon-btn,
+  .icon-tile {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .icon-btn::before,
+  .icon-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--lean));
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .icon-btn::before  { border: 1px solid var(--line-strong); background: var(--icon-bg, transparent); }
+  .icon-btn:hover    { color: var(--text-gold); }
+  .icon-btn:hover::before { border-color: var(--border-gold-strong); background: var(--bg-gold-tint); }
+  .icon-tile         { color: var(--text-gold); }
+  .icon-tile::before { border: 1px solid var(--border-gold); background: var(--bg-gold-tint); }
+
+  /* ── Tag — status / label chip on the same lean ──────────────────────────── */
+  .tag {
+    --tag-fg:   var(--text-secondary);
+    --tag-line: var(--line-strong);
+    --tag-bg:   transparent;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    color: var(--tag-fg);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--lean));
+    border: 1px solid var(--tag-line);
+    background: var(--tag-bg);
+  }
+  .tag-gold  { --tag-fg: var(--on-gold); --tag-line: var(--color-gold); --tag-bg: var(--color-gold); }
+  .tag-green { --tag-fg: var(--text-green); --tag-line: var(--border-green-strong); --tag-bg: var(--bg-green-tint); }
+  .tag-quiet { --tag-fg: var(--text-muted); }
+  .tag-tint  { --tag-fg: var(--text-gold); --tag-line: var(--border-gold); --tag-bg: var(--bg-gold-tint); }
+
+  /* ── Eyebrow — section label led by a slash mark ─────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 11px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(102deg, var(--color-gold) 0 2px, transparent 2px 6px);
+    clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+  }
+
+  @media (max-width: 640px) {
+    .eyebrow { font-size: 0.64rem; letter-spacing: 0.12em; gap: 0.6rem; }
+  }
+
+  /* ── Panel — framed surface with viewfinder corner brackets ───────────────── */
+  .panel {
+    position: relative;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+  }
+  .panel::before,
+  .panel::after {
+    content: "";
+    position: absolute;
+    width: var(--bracket);
+    height: var(--bracket);
+    border: 0 solid var(--color-gold);
+    pointer-events: none;
+    z-index: 2;
+    transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out);
+  }
+  .panel::before { top: -1px;    left: -1px;  border-top-width: 2px;    border-left-width: 2px; }
+  .panel::after  { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+  .panel-gold { background: var(--bg-gold-tint); border-color: var(--border-gold); }
+  .panel-flat::before,
+  .panel-flat::after { display: none; }
+  /* brackets that only appear on hover — for tappable cards */
+  .panel-reveal::before,
+  .panel-reveal::after { opacity: 0; width: 6px; height: 6px; }
+  .panel-reveal:hover::before,
+  .panel-reveal:hover::after,
+  .panel-reveal:focus-visible::before,
+  .panel-reveal:focus-visible::after { opacity: 1; width: var(--bracket); height: var(--bracket); }
+  .panel-reveal { transition: border-color 0.3s; }
+  .panel-reveal:hover { border-color: var(--border-gold); }
+  .panel-live:hover::before,
+  .panel-live:hover::after { width: calc(var(--bracket) * 2); height: calc(var(--bracket) * 2); }
+
+  /* tab that hangs off the top edge of a panel */
+  .panel-tab {
+    position: absolute;
+    left: 1.5rem;
+    top: 0;
+    transform: translateY(-50%);
+    z-index: 3;
+  }
+
+  /* ── Section edge — hairline + livery slash aligned to the content grid ────── */
+  .section-edge { position: relative; }
+  .section-edge::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+  }
+  .section-edge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: max(1.5rem, calc((100% - 80rem) / 2));
+    width: 7rem;
+    height: 3px;
+    background: var(--livery);
+    transform: skewX(var(--lean));
+    transform-origin: left top;
+    pointer-events: none;
+  }
+
+  .livery {
+    display: inline-block;
+    width: 7rem;
+    height: 8px;
+    background: var(--livery);
+    transform: skewX(var(--lean));
+  }
+
+  /* ── Hairline grid — cells divided by 1px lines inside a hairline frame ───── */
+  .hairline-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .hairline-cell { position: relative; background: var(--bg-base); }
+  /* tinted cell: an opaque base under the tint, so the grid line never shows through */
+  .hairline-cell-gold { background: var(--bg-base); background-image: linear-gradient(var(--bg-gold-tint), var(--bg-gold-tint)); }
+  .hairline-cell-gold::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-gold);
+  }
+
+  /* interactive cell: a gold line draws across the top on hover */
+  .hairline-cell-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 0;
+    background: var(--color-gold);
+    transition: width 0.45s var(--ease-out);
+  }
+  .hairline-cell-link:hover::after { width: 100%; }
+
+  /* outlined display numeral */
+  .numeral {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--color-gold) 70%, transparent);
+    letter-spacing: 0.01em;
+  }
+
+  /* ── Portal sidebar link — skewed face + gold edge when current ───────────── */
+  .side-link {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1.1rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .side-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--lean));
+    border-left: 3px solid transparent;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .side-link:hover { color: var(--text-primary); }
+  .side-link:hover::before { background: var(--sidebar-hover-bg); }
+  .side-link[aria-current="page"] { color: var(--text-gold); }
+  .side-link[aria-current="page"]::before { background: var(--bg-gold-tint); border-left-color: var(--color-gold); }
+
+  /* ── Navigation ──────────────────────────────────────────────────────────── */
+  .nav-bar {
+    transition: background-color 0.3s, backdrop-filter 0.3s;
+  }
+  .nav-bar[data-scrolled="true"] {
+    background: color-mix(in srgb, var(--bg-base) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .nav-bar::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: var(--line);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .nav-bar[data-scrolled="true"]::before { opacity: 1; }
+  .nav-bar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: max(1.5rem, calc((100% - 80rem) / 2));
+    width: 7rem;
+    height: 3px;
+    background: var(--livery);
+    transform: skewX(var(--lean));
+    transform-origin: left bottom;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .nav-bar[data-scrolled="true"]::after { opacity: 1; }
+
+  .nav-link {
+    position: relative;
+    padding: 0.6rem 1.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 1.05rem;
+    right: 1.05rem;
+    bottom: 0.1rem;
+    height: 3px;
+    background: var(--color-gold);
+    transform: skewX(var(--lean)) scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .nav-link:hover { color: var(--text-primary); }
+  .nav-link:hover::after { transform: skewX(var(--lean)) scaleX(0.3); }
+  .nav-link[aria-current="page"] { color: var(--text-gold); }
+  .nav-link[aria-current="page"]::after { transform: skewX(var(--lean)) scaleX(1); }
+
+  /* inline text link with a sliding slash marker */
+  .link-slide {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    transition: color 0.2s, transform 0.3s var(--ease-out);
+  }
+  .link-slide > svg { margin-left: 0.35rem; }
+  .link-slide::before {
+    content: "";
+    width: 0;
+    height: 10px;
+    margin-right: 0;
+    background: var(--color-gold);
+    transform: skewX(var(--lean));
+    transition: width 0.3s var(--ease-out), margin 0.3s var(--ease-out);
+  }
+  .link-slide:hover { color: var(--text-gold); }
+  .link-slide:hover::before { width: 3px; margin-right: 0.45rem; }
+
+  /* ── Form fields ─────────────────────────────────────────────────────────── */
+  .input-base {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 0;
+    color: var(--input-text);
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  }
+  .input-base:hover { border-color: var(--border-medium); }
+  .input-base:focus {
+    border-color: var(--input-border-focus);
+    background: var(--bg-gold-tint);
+    box-shadow: inset 3px 0 0 var(--color-gold);
+  }
 }
 
 /* ─── Utility classes backed by tokens ────────────────────────────────────── */
@@ -227,22 +715,6 @@
   .text-muted     { color: var(--text-muted); }
   .text-gold      { color: var(--text-gold); }
 
-  /* Input base */
-  .input-base {
-    background:    var(--input-bg);
-    border:        1px solid var(--input-border);
-    color:         var(--input-text);
-    padding:       0.75rem 1rem;
-    font-size:     0.875rem;
-    width:         100%;
-    outline:       none;
-    transition:    border-color 0.15s, box-shadow 0.15s;
-  }
-  .input-base::placeholder { color: var(--input-placeholder); }
-  .input-base:focus {
-    border-color: var(--input-border-focus);
-    box-shadow:   0 0 0 3px rgba(234,179,8,0.12);
-  }
   /* Native <select> popup list - color-scheme (above) handles most browsers,
      but Chrome/Edge on some platforms still need explicit option colors or
      the list renders with default OS (light) text on a dark background. */
@@ -261,72 +733,6 @@
     border:        1px solid var(--border-gold);
   }
 
-  /* ── New UI-system primitives (Aug 2026 redesign) ──────────────────────── */
-
-  /* Eyebrow — mono uppercase label with a short leading dash. Used above
-     every section heading and inside status tags. */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-gold);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 18px;
-    height: 2px;
-    background: var(--color-gold);
-    flex-shrink: 0;
-  }
-
-  /* Sheared buttons — clipped parallelogram, mono uppercase label. Replaces
-     rounded-full as the primary CTA shape sitewide. */
-  .btn-shear {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    text-transform: uppercase;
-    padding: 1rem 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 1px solid transparent;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
-  }
-  .btn-shear-gold  { background: var(--color-gold); color: #000; }
-  .btn-shear-gold:hover { background: var(--color-gold-light); }
-  .btn-shear-green { background: var(--color-green); color: #fff; }
-  .btn-shear-green:hover { background: var(--color-green-light); }
-  .btn-ghost-shear {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    font-weight: 600;
-    text-transform: uppercase;
-    padding: 1rem 1.5rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 1px solid var(--line-strong);
-    color: var(--text-primary);
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-ghost-shear:hover { border-color: var(--color-gold); color: var(--text-gold); }
-
-  /* Hairline grid — a set of cards separated by 1px lines instead of gaps +
-     borders. Wrapper gets `background: var(--line); gap: 1px`, each cell
-     gets `background: var(--bg-base)`. */
-  .hairline-grid  { display: grid; gap: 1px; background: var(--line); }
-  .hairline-cell  { background: var(--bg-base); }
-
   /* Status dot with a soft pulse — used for "live" markers. */
   .dot-live {
     width: 7px; height: 7px; border-radius: 50%;
@@ -340,6 +746,76 @@
     70%  { box-shadow: 0 0 0 9px rgba(20,115,61,0); }
     100% { box-shadow: 0 0 0 0 rgba(20,115,61,0); }
   }
+
+  /* ── Hero scenery ──────────────────────────────────────────────────────── */
+  /* Fine grid with a stronger line every fourth cell, fading out toward the edges. */
+  .hero-grid {
+    background-image:
+      linear-gradient(var(--line-strong) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-strong) 1px, transparent 1px),
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 240px 240px, 240px 240px, 60px 60px, 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 28% 38%, var(--color-navy-deep) 15%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 80% at 28% 38%, var(--color-navy-deep) 15%, transparent 78%);
+  }
+  /* Lane lines on the lean angle, strongest at the right edge. */
+  .hero-lanes {
+    background: repeating-linear-gradient(102deg, transparent 0 70px, var(--border-gold) 70px 71px);
+    -webkit-mask-image: linear-gradient(270deg, var(--color-navy-deep) 0%, transparent 62%);
+    mask-image: linear-gradient(270deg, var(--color-navy-deep) 0%, transparent 62%);
+  }
+  .hero-slab {
+    background: var(--bg-gold-tint);
+    transform: skewX(var(--lean));
+  }
+
+  /* ── The one orchestrated moment: headline wipes in along the lean ───────── */
+  .reveal-wipe {
+    animation: wipeIn 0.95s var(--ease-gate) both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes wipeIn {
+    from { clip-path: polygon(0 -5%, 0 -5%, -12% 105%, -12% 105%); }
+    to   { clip-path: polygon(0 -5%, 114% -5%, 102% 105%, -12% 105%); }
+  }
+  .zone-seg {
+    transform: skewX(var(--lean)) scaleX(0);
+    transform-origin: left center;
+    animation: segIn 0.5s var(--ease-out) forwards;
+    animation-delay: calc(1000ms + var(--i, 0) * 120ms);
+  }
+  @keyframes segIn { to { transform: skewX(var(--lean)) scaleX(1); } }
+
+  .menu-in { animation: menuIn 0.4s var(--ease-out) both; }
+  @keyframes menuIn {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  /* slanted hairline between stat cells */
+  .stat-cell { position: relative; }
+  .stat-cell:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-paper) 32%, transparent);
+    transform: skewX(var(--lean));
+  }
+  @media (max-width: 767px) {
+    .stat-cell:nth-child(odd)::before { display: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-wipe, .zone-seg, .menu-in { animation: none !important; }
+  .zone-seg { transform: skewX(var(--lean)) scaleX(1); }
+  .dot-live { animation: none; }
+  html { scroll-behavior: auto; }
+  .btn-shear::before, .btn-ghost-shear::before, .btn-shear::after, .btn-ghost-shear::after { transition: none; }
 }
 
 /* ─── Scrollbar ────────────────────────────────────────────────────────────── */

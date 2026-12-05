@@ -141,7 +141,7 @@ export default function ChangePasswordForm({
         >
           {/* Temporary (current) password */}
           <div>
-            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2" style={{ color: 'var(--text-muted)' }}>
               Temporary Password
             </label>
             <div className="relative">
@@ -162,7 +162,7 @@ export default function ChangePasswordForm({
 
           {/* New password */}
           <div>
-            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2" style={{ color: 'var(--text-muted)' }}>
               New Password
             </label>
             <div className="relative">
@@ -200,7 +200,7 @@ export default function ChangePasswordForm({
 
           {/* Confirm password */}
           <div>
-            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2" style={{ color: 'var(--text-muted)' }}>
+            <label className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2" style={{ color: 'var(--text-muted)' }}>
               Confirm Password
             </label>
             <div className="relative">
@@ -253,7 +253,7 @@ export default function ChangePasswordForm({
           className="p-5"
           style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}
         >
-          <p className="font-mono mb-3 text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+          <p className="font-mono mb-3 text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
             Password Requirements
           </p>
           <ul className="space-y-2.5">

@@ -49,7 +49,8 @@ export default function InvestorsPage() {
       <main>
 
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden px-6 pb-16 pt-32">
+        <section className="relative overflow-hidden px-6 pb-20 pt-32">
+          <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div
             className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[800px] -translate-x-1/2 opacity-50"
             style={{ background: 'radial-gradient(ellipse, rgba(234,179,8,0.07) 0%, transparent 65%)' }}
@@ -60,10 +61,10 @@ export default function InvestorsPage() {
 
               {/* Left - copy */}
               <div>
-                <p className="eyebrow mb-4">Investor Relations</p>
+                <p className="eyebrow mb-6">Investor Relations</p>
                 <h1
-                  className="mb-6 font-display font-black leading-tight"
-                  style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', color: 'var(--text-primary)' }}
+                  className="mb-8 font-display font-black leading-[0.98]"
+                  style={{ fontSize: 'clamp(3.2rem, 7vw, 6rem)', color: 'var(--text-primary)' }}
                 >
                   Series A<br />
                   <span className="text-gold-gradient">NGN 800M</span>
@@ -78,21 +79,21 @@ export default function InvestorsPage() {
                   the format to local partners across the continent - earning format fees and royalties with
                   minimal incremental cost. Investors back the format owner. The franchise travels.
                 </p>
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-6">
                   <a
                     href={`mailto:${COMPANY.email.investors}?subject=WLA Series A - IM Request`}
                     className="btn-shear btn-shear-gold"
                   >
                     Request Information Memorandum <ArrowUpRight size={16} />
                   </a>
-                  <a href="/portal/login" className="btn-ghost-shear" style={{ borderColor: 'var(--border-gold-strong)', color: 'var(--text-gold)' }}>
+                  <a href="/portal/login" className="btn-ghost-shear btn-ghost-gold">
                     Investor Portal <ArrowUpRight size={16} />
                   </a>
                 </div>
               </div>
 
-              {/* Right - stat pills */}
-              <div className="hairline-grid grid-cols-1">
+              {/* Right - key figures */}
+              <div className="panel hairline-grid grid-cols-1 self-start">
                 {[
                   { value: 'NGN 800M',  label: 'Series A Target' },
                   { value: '220M+',     label: 'Nigerian Addressable Audience' },
@@ -100,9 +101,9 @@ export default function InvestorsPage() {
                   { value: '54',        label: 'Addressable African Markets' },
                   { value: '6 Streams', label: 'Revenue Sources - Season 1' },
                 ].map((s) => (
-                  <div key={s.label} className="hairline-cell flex items-center justify-between px-6 py-4">
+                  <div key={s.label} className="hairline-cell flex items-center justify-between gap-6 px-7 py-5">
                     <span className="text-sm" style={{ color: 'var(--text-muted)' }}>{s.label}</span>
-                    <span className="font-display text-xl font-black text-gold-gradient">{s.value}</span>
+                    <span className="font-display text-3xl font-black text-gold-gradient">{s.value}</span>
                   </div>
                 ))}
               </div>
@@ -113,7 +114,7 @@ export default function InvestorsPage() {
         {/* ── Confidentiality notice ── */}
         <section className="px-6 py-6">
           <div className="mx-auto max-w-7xl">
-            <div className="card-gold flex items-start gap-4 p-5">
+            <div className="panel panel-gold flex items-start gap-4 p-6">
               <Lock size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--text-gold)' }} />
               <div>
                 <p className="mb-1 text-sm font-bold" style={{ color: 'var(--text-gold)' }}>
@@ -130,11 +131,11 @@ export default function InvestorsPage() {
         </section>
 
         {/* ── Investment pillars ── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-7xl">
             <div className="mb-14 text-center">
-              <p className="eyebrow mb-4" style={{ justifyContent: 'center' }}>The Opportunity</p>
-              <h2 className="font-display text-3xl font-black md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+              <p className="eyebrow mb-5" style={{ justifyContent: 'center' }}>The Opportunity</p>
+              <h2 className="font-display text-4xl font-black md:text-6xl" style={{ color: 'var(--text-primary)' }}>
                 Why WLA, Why Now
               </h2>
             </div>
@@ -143,11 +144,11 @@ export default function InvestorsPage() {
         </section>
 
         {/* ── Franchise model ── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-7xl">
             <div className="mb-14 text-center">
-              <p className="eyebrow mb-4" style={{ justifyContent: 'center' }}>How WLA Scales</p>
-              <h2 className="mb-3 font-display text-3xl font-black md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+              <p className="eyebrow mb-5" style={{ justifyContent: 'center' }}>How WLA Scales</p>
+              <h2 className="mb-4 font-display text-4xl font-black md:text-6xl" style={{ color: 'var(--text-primary)' }}>
                 One Format. Continental Reach.
               </h2>
               <p className="mx-auto max-w-2xl" style={{ color: 'var(--text-muted)' }}>
@@ -163,17 +164,11 @@ export default function InvestorsPage() {
                 const Icon = step.icon
                 return (
                   <div key={step.title} className="relative">
-                    <div
-                      className="h-full p-6"
-                      style={{ border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}
-                    >
-                      <div
-                        className="mb-4 flex h-11 w-11 items-center justify-center"
-                        style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}
-                      >
-                        <Icon size={20} style={{ color: 'var(--text-gold)' }} />
+                    <div className="panel panel-flat panel-live h-full p-7">
+                      <div className="icon-tile mb-5 h-12 w-12">
+                        <Icon size={20} />
                       </div>
-                      <p className="font-mono mb-1 text-[0.66rem] uppercase tracking-[0.08em]" style={{ color: 'var(--text-faint)' }}>
+                      <p className="font-mono mb-1.5 text-[0.66rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-gold-muted)' }}>
                         Step {i + 1}
                       </p>
                       <p className="mb-2 font-display text-base font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -198,8 +193,7 @@ export default function InvestorsPage() {
             </div>
 
             <div
-              className="mx-auto mt-10 flex max-w-2xl items-start gap-3 p-4 text-left"
-              style={{ border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}
+              className="panel panel-flat mx-auto mt-10 flex max-w-2xl items-start gap-3 p-5 text-left"
             >
               <Globe2 size={16} className="mt-0.5 flex-shrink-0" style={{ color: 'var(--text-gold)' }} />
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-faint)' }}>
@@ -212,24 +206,24 @@ export default function InvestorsPage() {
         </section>
 
         {/* ── What you receive ── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-4xl">
             <div className="mb-10 text-center">
-              <p className="eyebrow mb-4" style={{ justifyContent: 'center' }}>Next Step</p>
-              <h2 className="mb-3 font-display text-3xl font-black md:text-4xl" style={{ color: 'var(--text-primary)' }}>
+              <p className="eyebrow mb-5" style={{ justifyContent: 'center' }}>Next Step</p>
+              <h2 className="mb-4 font-display text-4xl font-black md:text-6xl" style={{ color: 'var(--text-primary)' }}>
                 What Verified Investors Receive
               </h2>
               <p style={{ color: 'var(--text-muted)' }}>
                 Full investment documentation issued under NDA to verified prospective investors only.
               </p>
             </div>
-            <div className="p-8" style={{ border: '1px solid var(--border-gold)', background: 'var(--bg-gold-tint)' }}>
+            <div className="panel panel-gold p-8 md:p-10">
               <ul className="space-y-4">
                 {WHAT_YOU_RECEIVE.map((item) => (
                   <li key={item} className="flex items-start gap-4">
                     <div
-                      className="mt-1.5 h-1.5 w-1.5 flex-shrink-0"
-                      style={{ background: 'var(--color-gold)' }}
+                      className="mt-[0.45rem] h-3 w-[3px] flex-shrink-0"
+                      style={{ background: 'var(--color-gold)', transform: 'skewX(var(--lean))' }}
                     />
                     <p style={{ color: 'var(--text-primary)' }}>{item}</p>
                   </li>
@@ -240,21 +234,14 @@ export default function InvestorsPage() {
         </section>
 
         {/* ── CTA / Contact ── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-3xl text-center">
-            <div
-              className="font-mono mb-6 inline-flex items-center gap-2 px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.06em]"
-              style={{
-                border: '1px solid var(--border-gold)',
-                background: 'var(--bg-gold-tint)',
-                color: 'var(--text-gold)',
-              }}
-            >
+            <div className="tag tag-tint mb-7 px-5 py-2.5">
               <ShieldCheck size={13} /> Series A - NGN 800M Open
             </div>
 
             <h2
-              className="mb-4 font-display text-3xl font-black md:text-4xl"
+              className="mb-5 font-display text-4xl font-black md:text-6xl"
               style={{ color: 'var(--text-primary)' }}
             >
               Request the Information Memorandum
@@ -270,11 +257,8 @@ export default function InvestorsPage() {
             </p>
 
             {/* Verification process steps */}
-            <div
-              className="mx-auto mb-10 max-w-lg p-6 text-left"
-              style={{ border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}
-            >
-              <p className="font-mono mb-4 text-[0.7rem] uppercase tracking-[0.08em]" style={{ color: 'var(--text-gold)' }}>
+            <div className="panel panel-flat mx-auto mb-10 max-w-lg p-7 text-left">
+              <p className="font-mono mb-4 text-[0.7rem] uppercase tracking-[0.2em]" style={{ color: 'var(--text-gold)' }}>
                 Verification Process
               </p>
               {[
@@ -288,14 +272,7 @@ export default function InvestorsPage() {
                   className="flex items-start gap-4 py-2.5"
                   style={{ borderBottom: i < 3 ? '1px solid var(--border-subtle)' : 'none' }}
                 >
-                  <span
-                    className="font-mono flex h-5 w-5 flex-shrink-0 items-center justify-center text-[0.66rem] font-bold"
-                    style={{
-                      background: 'var(--bg-gold-tint)',
-                      color: 'var(--text-gold)',
-                      border: '1px solid var(--border-gold)',
-                    }}
-                  >
+                  <span className="icon-tile font-mono h-6 w-6 text-[0.66rem] font-bold">
                     {i + 1}
                   </span>
                   <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -305,14 +282,14 @@ export default function InvestorsPage() {
               ))}
             </div>
 
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-8">
               <a
                 href={`mailto:${COMPANY.email.investors}?subject=WLA Series A - IM Request`}
                 className="btn-shear btn-shear-gold"
               >
                 Request Information Memorandum <ArrowUpRight size={16} />
               </a>
-              <a href="/portal/login" className="btn-ghost-shear" style={{ borderColor: 'var(--border-gold-strong)', color: 'var(--text-gold)' }}>
+              <a href="/portal/login" className="btn-ghost-shear btn-ghost-gold">
                 Investor Portal <ArrowUpRight size={16} />
               </a>
             </div>

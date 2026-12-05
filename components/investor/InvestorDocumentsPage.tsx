@@ -36,7 +36,7 @@ const typeBadgeStyle = (t: string): React.CSSProperties => {
 }
 
 const Bone = ({ className = '' }: { className?: string }) => (
-  <div className={`rounded animate-pulse ${className}`} style={{ background: 'var(--bg-elevated)' }} />
+  <div className={`animate-pulse ${className}`} style={{ background: 'var(--bg-elevated)' }} />
 )
 
 // ─── Document Viewer Pane ────────────────────────────────────────────────────
@@ -95,31 +95,21 @@ function ViewerPane({
               {doc?.title ?? ''}
             </h3>
           </div>
-          <div className="flex flex-shrink-0 items-center gap-2">
+          <div className="flex flex-shrink-0 items-center gap-6">
             {doc?.file_url && (
               <a
                 href={doc.file_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all hover:brightness-110"
-                style={{ background: 'var(--gradient-gold)', color: '#000' }}
+                className="btn-shear btn-shear-gold btn-sm"
               >
                 <Download size={13} /> Download
               </a>
             )}
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center rounded-full transition-all"
-              style={{ border: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}
-              onMouseEnter={e => {
-                ; (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-gold)'
-                  ; (e.currentTarget as HTMLElement).style.color = 'var(--text-gold)'
-              }}
-              onMouseLeave={e => {
-                ; (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'
-                  ; (e.currentTarget as HTMLElement).style.color = 'var(--text-muted)'
-              }}
+              className="icon-btn h-9 w-9"
               aria-label="Close viewer"
             >
               <X size={15} />
@@ -189,7 +179,7 @@ function DocumentRequestForm({ investorEmail }: { investorEmail: string }) {
 
   return (
     <div
-      className="mt-8 rounded-2xl overflow-hidden"
+      className="mt-8 overflow-hidden"
       style={{ border: '1px solid var(--border-subtle)', background: 'var(--bg-surface)' }}
     >
       {/* Toggle header */}
@@ -203,8 +193,7 @@ function DocumentRequestForm({ investorEmail }: { investorEmail: string }) {
       >
         <div className="flex items-center gap-3">
           <div
-            className="flex h-8 w-8 items-center justify-center rounded-xl"
-            style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}
+            className="panel panel-gold flex h-8 w-8 items-center justify-center"
           >
             <Send size={14} style={{ color: 'var(--text-gold)' }} />
           </div>
@@ -243,7 +232,7 @@ function DocumentRequestForm({ investorEmail }: { investorEmail: string }) {
               onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
               placeholder="e.g. Q2 2025 Report, SHA Amendment, etc."
               className="input-base"
-              style={{ borderRadius: '1rem' }}
+              
             />
           </div>
           <div>
@@ -259,23 +248,20 @@ function DocumentRequestForm({ investorEmail }: { investorEmail: string }) {
               placeholder="Any additional context about what you need…"
               rows={3}
               className="input-base resize-none"
-              style={{ borderRadius: '1rem' }}
             />
           </div>
-          <div className="flex gap-3 pt-1">
+          <div className="flex gap-7 pt-2">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-2xl px-5 py-2.5 text-sm font-bold transition-all"
-              style={{ border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}
+              className="btn-ghost-shear btn-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading || !form.title.trim()}
-              className="flex items-center gap-2 rounded-2xl px-6 py-2.5 text-sm font-bold transition-all hover:brightness-110 disabled:opacity-40"
-              style={{ background: 'var(--gradient-gold)', color: '#000' }}
+              className="btn-shear btn-shear-gold btn-sm"
             >
               {loading ? (
                 <>
@@ -304,7 +290,7 @@ function DocCard({
 }) {
   return (
     <div
-      className="flex flex-col justify-between rounded-2xl p-5 transition-all"
+      className="flex flex-col justify-between p-5 transition-all"
       style={{
         background: 'var(--bg-surface)',
         border: '1px solid var(--border-subtle)',
@@ -316,8 +302,7 @@ function DocCard({
       {/* Top row */}
       <div className="flex items-start gap-3 mb-4">
         <div
-          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl"
-          style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}
+          className="panel panel-gold flex h-9 w-9 flex-shrink-0 items-center justify-center"
         >
           <FileText size={16} style={{ color: 'var(--text-gold)' }} />
         </div>
@@ -327,7 +312,7 @@ function DocCard({
               {doc.title}
             </h3>
             <span
-              className="text-[9px] px-2 py-0.5 rounded-full font-bold flex-shrink-0"
+              className="font-mono text-[9px] px-2 py-0.5 font-bold uppercase tracking-[0.1em] flex-shrink-0"
               style={typeBadgeStyle(doc.document_type)}
             >
               {typeLabel(doc.document_type)}
@@ -352,21 +337,14 @@ function DocCard({
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-6">
           {doc.file_url ? (
             <>
               {/* View */}
               <button
                 type="button"
                 onClick={() => onView(doc)}
-                className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all"
-                style={{ border: '1px solid var(--border-gold)', color: 'var(--text-gold)' }}
-                onMouseEnter={e => {
-                  ; (e.currentTarget as HTMLElement).style.background = 'var(--bg-gold-tint)'
-                }}
-                onMouseLeave={e => {
-                  ; (e.currentTarget as HTMLElement).style.background = 'transparent'
-                }}
+                className="btn-ghost-shear btn-ghost-gold btn-sm"
               >
                 <Eye size={12} /> View
               </button>
@@ -377,8 +355,7 @@ function DocCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all hover:brightness-110"
-                style={{ background: 'var(--gradient-gold)', color: '#000' }}
+                className="btn-shear btn-shear-gold btn-sm"
               >
                 <Download size={12} /> Download
               </a>
@@ -456,9 +433,9 @@ export default function InvestorDocumentsPage() {
     return (
       <div className="min-h-screen p-8 space-y-6" style={{ background: 'var(--bg-base)' }}>
         <div className="space-y-2"><Bone className="h-8 w-48" /><Bone className="h-4 w-72" /></div>
-        <Bone className="h-16 rounded-2xl" />
+        <Bone className="h-16" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[0, 1, 2, 3].map(i => <Bone key={i} className="h-36 rounded-2xl" />)}
+          {[0, 1, 2, 3].map(i => <Bone key={i} className="h-36" />)}
         </div>
       </div>
     )
@@ -484,8 +461,7 @@ export default function InvestorDocumentsPage() {
 
             {/* Security note */}
             <div
-              className="flex items-start gap-3 rounded-2xl p-4 mb-8"
-              style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}
+              className="panel panel-gold flex items-start gap-3 p-4 mb-8"
             >
               <Shield size={16} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--text-gold)' }} />
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-gold-muted)' }}>
@@ -497,11 +473,10 @@ export default function InvestorDocumentsPage() {
             {/* Empty state */}
             {documents.length === 0 ? (
               <div
-                className="rounded-2xl p-12 text-center"
-                style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}
+                className="panel panel-flat  p-12 text-center"
               >
                 <div
-                  className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl"
+                  className="mx-auto mb-5 flex h-16 w-16 items-center justify-center"
                   style={{ background: 'var(--bg-elevated)' }}
                 >
                   <AlertCircle size={28} style={{ color: 'var(--border-medium)' }} />

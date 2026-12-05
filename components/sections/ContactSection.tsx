@@ -8,7 +8,7 @@ import { COMPANY } from '@/lib/constants'
 
 export function ContactSection() {
   return (
-    <section id="contact" className="px-6 py-24" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+    <section id="contact" className="px-6 py-24 section-edge">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
 

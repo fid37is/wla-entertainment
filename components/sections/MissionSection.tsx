@@ -3,21 +3,21 @@
 
 export function MissionSection() {
   return (
-    <section className="px-6 py-24" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+    <section className="px-6 py-24 section-edge">
       <div className="mx-auto max-w-7xl">
 
         <div className="mb-14 max-w-2xl">
-          <p className="eyebrow mb-4">Who We Are</p>
-          <h2 className="font-display font-black" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', color: 'var(--text-primary)' }}>
+          <p className="eyebrow mb-5">Who We Are</p>
+          <h2 className="font-display font-black" style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4rem)', color: 'var(--text-primary)' }}>
             Why WLA Exists
           </h2>
         </div>
 
         {/* Mission + Vision - the actual mission statement, nothing else in this grid */}
         <div className="hairline-grid mb-3 grid-cols-1 md:grid-cols-3">
-          <div className="hairline-cell p-8 md:col-span-2 md:p-10" style={{ background: 'var(--bg-gold-tint)' }}>
-            <p className="font-mono mb-3 text-[0.7rem] uppercase tracking-[0.1em]" style={{ color: 'var(--text-gold)' }}>01 — Mission</p>
-            <h3 className="font-display mb-5 text-2xl font-black md:text-3xl" style={{ color: 'var(--text-primary)' }}>
+          <div className="hairline-cell hairline-cell-gold p-8 md:col-span-2 md:p-12">
+            <p className="font-mono mb-5 text-[0.7rem] uppercase tracking-[0.2em]" style={{ color: 'var(--text-gold)' }}>01 — Mission</p>
+            <h3 className="font-display mb-6 text-3xl font-black md:text-[2.6rem]" style={{ color: 'var(--text-primary)' }}>
               African athletes deserve a continental stage that belongs to them.
             </h3>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -26,8 +26,8 @@ export function MissionSection() {
           </div>
 
           <div className="hairline-cell p-8 md:p-10">
-            <p className="font-mono mb-3 text-[0.7rem] uppercase tracking-[0.1em]" style={{ color: 'var(--text-gold)' }}>02 — Vision</p>
-            <h3 className="font-display mb-5 text-xl font-black" style={{ color: 'var(--text-primary)' }}>
+            <p className="font-mono mb-5 text-[0.7rem] uppercase tracking-[0.2em]" style={{ color: 'var(--text-gold)' }}>02 — Vision</p>
+            <h3 className="font-display mb-6 text-2xl font-black" style={{ color: 'var(--text-primary)' }}>
               The day a continent has one champion.
             </h3>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -38,7 +38,7 @@ export function MissionSection() {
 
         {/* How We Operate - separate, secondary, own numbering. Not part of the mission statement above. */}
         <div className="mt-14">
-          <p className="font-mono mb-6 text-[0.66rem] uppercase tracking-[0.08em]" style={{ color: 'var(--text-faint)' }}>
+          <p className="font-mono mb-6 text-[0.66rem] uppercase tracking-[0.2em]" style={{ color: 'var(--text-muted)' }}>
             How We Operate
           </p>
           <div className="hairline-grid grid-cols-1 md:grid-cols-3">
@@ -59,8 +59,8 @@ export function MissionSection() {
                 desc: 'We are building this in Nigeria - one of the hardest operating environments on earth. If the model works here, it works anywhere on the continent.',
               },
             ].map((v) => (
-              <div key={v.value} className="hairline-cell p-6">
-                <p className="font-mono mb-2 text-[0.64rem] uppercase tracking-[0.08em]" style={{ color: 'var(--text-faint)' }}>{v.n} — {v.value}</p>
+              <div key={v.value} className="hairline-cell p-7">
+                <p className="font-mono mb-3 text-[0.64rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-gold-muted)' }}>{v.n} — {v.value}</p>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{v.desc}</p>
               </div>
             ))}

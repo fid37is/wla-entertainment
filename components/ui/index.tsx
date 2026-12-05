@@ -47,23 +47,13 @@ interface StatusBadgeProps {
 export function StatusBadge({ status }: StatusBadgeProps) {
   if (status === 'live') {
     return (
-      <span
-        className="font-mono flex items-center gap-2 px-3.5 py-2 text-[0.7rem] uppercase tracking-[0.05em]"
-        style={{ border: '1px solid var(--border-green-strong)', color: 'var(--text-green)' }}
-      >
+      <span className="tag tag-green">
         <span className="dot-live" />
         Live
       </span>
     )
   }
-  return (
-    <span
-      className="font-mono px-3.5 py-2 text-[0.7rem] uppercase tracking-[0.05em]"
-      style={{ border: '1px solid var(--line-strong)', color: 'var(--text-muted)' }}
-    >
-      Coming Soon
-    </span>
-  )
+  return <span className="tag tag-quiet">Coming Soon</span>
 }
 
 // ─── SectionLabel ─────────────────────────────────────────────────────────────
