@@ -165,7 +165,7 @@ function buildIcon(
           margin-top:5px;
           background:${labelBg};
           border:1px solid ${labelBorder};
-          border-radius:4px;
+          border-radius:0;
           padding:3px 7px;
           white-space:nowrap;
           font-family:system-ui,sans-serif;
@@ -209,7 +209,7 @@ function buildPopupContent(franchise: Franchise, isDark: boolean): string {
     <div style="
       background:${bg};
       border:1px solid ${border};
-      border-radius:8px;
+      border-radius:0;
       padding:10px 14px;
       font-family:system-ui,sans-serif;
       min-width:130px;
@@ -440,7 +440,7 @@ export function AfricaMap() {
 
         {/* Legend + open-licensing note */}
         <div className="absolute bottom-4 left-1/2 z-20 flex w-full -translate-x-1/2 flex-col items-center gap-2 px-4">
-          <div className="flex items-center gap-5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)]/80 px-5 py-2 backdrop-blur-sm">
+          <div className="tag gap-5 px-6 py-2.5" style={{ ['--tag-bg' as string]: 'color-mix(in srgb, var(--bg-base) 82%, transparent)', ['--tag-line' as string]: 'var(--line-strong)' }}>
             <div className="flex items-center gap-2">
               <span
                 className="h-2.5 w-2.5 rounded-full"

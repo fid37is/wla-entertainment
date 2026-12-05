@@ -14,10 +14,7 @@ export default function PortalNavbar() {
       <button
         onClick={toggle}
         aria-label="Toggle theme"
-        className="font-mono flex items-center gap-2 px-3.5 py-1.5 text-[0.68rem] uppercase tracking-[0.04em] transition-colors"
-        style={{ border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)' }}
-        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-gold)' }}
-        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)' }}
+        className="btn-ghost-shear btn-sm !px-5 !py-2.5"
       >
         {theme === 'dark' ? <Moon size={14} /> : <Sun size={14} />}
         {theme === 'dark' ? 'Dark' : 'Light'}

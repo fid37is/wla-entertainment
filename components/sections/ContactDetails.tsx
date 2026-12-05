@@ -36,17 +36,14 @@ export function ContactDetails() {
     <div className="space-y-8">
 
       {/* Contact items */}
-      <div className="space-y-4">
+      <div className="space-y-6">
         {CONTACT_ITEMS.map(({ Icon, label, value, href }) => (
           <div key={label} className="flex items-start gap-3">
-            <div
-              className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center"
-              style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}
-            >
-              <Icon size={14} style={{ color: 'var(--text-gold)' }} />
+            <div className="icon-tile mt-0.5 h-10 w-10">
+              <Icon size={15} />
             </div>
             <div>
-              <p className="font-mono mb-0.5 text-[0.62rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-faint)' }}>
+              <p className="font-mono mb-1 text-[0.62rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-faint)' }}>
                 {label}
               </p>
               {href ? (
@@ -72,7 +69,7 @@ export function ContactDetails() {
 
       {/* Social links */}
       <div>
-        <p className="font-mono mb-3 text-[0.62rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-faint)' }}>
+        <p className="font-mono mb-4 text-[0.62rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-faint)' }}>
           Follow WLA
         </p>
         <div className="flex flex-wrap gap-2">
@@ -82,19 +79,7 @@ export function ContactDetails() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-[0.03em] transition-all"
-              style={{
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-secondary)',
-              }}
-              onMouseEnter={e => {
-                ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-gold)'
-                ;(e.currentTarget as HTMLElement).style.color = 'var(--text-gold)'
-              }}
-              onMouseLeave={e => {
-                ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'
-                ;(e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'
-              }}
+              className="tag tag-quiet px-4 py-2.5 transition-colors hover:text-[color:var(--text-gold)]"
             >
               <s.Icon size={14} color="currentColor" />
               {s.label}

@@ -39,8 +39,7 @@ const FRANCHISE_CHANNELS = [
 export function FranchiseUpdatesSection() {
   return (
     <section
-      className="px-6 py-20"
-      style={{ borderTop: '1px solid var(--border-subtle)' }}
+      className="px-6 py-20 section-edge"
     >
       <div className="mx-auto max-w-7xl">
 

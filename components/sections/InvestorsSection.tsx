@@ -7,7 +7,7 @@ import { COMPANY } from '@/lib/constants'
 
 export function InvestorsSection() {
   return (
-    <section id="investors" className="px-6 py-24" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+    <section id="investors" className="px-6 py-24 section-edge">
       <div className="mx-auto max-w-4xl text-center">
         <SectionLabel>Investor Relations</SectionLabel>
 

@@ -196,7 +196,7 @@ export default function UpdatePasswordForm() {
             {/* Current password */}
             <div>
               <label
-                className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2"
+                className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Current Password
@@ -238,7 +238,7 @@ export default function UpdatePasswordForm() {
             {/* New password */}
             <div>
               <label
-                className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2"
+                className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--text-muted)' }}
               >
                 New Password
@@ -284,7 +284,7 @@ export default function UpdatePasswordForm() {
             {/* Confirm password */}
             <div>
               <label
-                className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2"
+                className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Confirm New Password
@@ -356,7 +356,7 @@ export default function UpdatePasswordForm() {
             }}
           >
             <p
-              className="font-mono mb-3 text-[0.68rem] uppercase tracking-[0.06em]"
+              className="font-mono mb-3 text-[0.68rem] uppercase tracking-[0.18em]"
               style={{ color: 'var(--text-muted)' }}
             >
               Password Requirements

@@ -5,14 +5,14 @@ import { FRANCHISES } from '@/lib/constants'
 
 export function FranchiseTeaser() {
   return (
-    <section className="px-6 py-24" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+    <section className="px-6 py-24 section-edge">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 border lg:grid-cols-2" style={{ borderColor: 'var(--line)' }}>
+        <div className="panel grid grid-cols-1 lg:grid-cols-2" style={{ background: 'transparent' }}>
 
           {/* Copy */}
           <div className="flex flex-col justify-center p-8 md:p-12">
-            <p className="eyebrow mb-4">Franchise Network</p>
-            <h2 className="font-display mb-4 font-black" style={{ fontSize: 'clamp(1.8rem, 6vw, 2.8rem)', color: 'var(--text-primary)' }}>
+            <p className="eyebrow mb-5">Franchise Network</p>
+            <h2 className="font-display mb-5 font-black" style={{ fontSize: 'clamp(2.2rem, 6vw, 3.4rem)', color: 'var(--text-primary)' }}>
               Nigeria is live.<br />The continent is next.
             </h2>
             <p className="mb-7 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
@@ -20,7 +20,7 @@ export function FranchiseTeaser() {
               already under trademark and franchise review, with the wider continent
               mapped as future territory.
             </p>
-            <Link href="/franchises" className="btn-shear btn-shear-green w-fit">
+            <Link href="/franchises" className="btn-shear btn-shear-green">
               View Franchise Map <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -30,7 +30,7 @@ export function FranchiseTeaser() {
             {FRANCHISES.map((f) => (
               <div
                 key={f.code}
-                className="flex items-center justify-between gap-4 py-3"
+                className="flex items-center justify-between gap-4 py-3.5"
                 style={{ borderBottom: '1px solid var(--line)' }}
               >
                 <div className="flex items-center gap-3">

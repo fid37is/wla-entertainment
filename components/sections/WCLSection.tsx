@@ -137,8 +137,7 @@ export function WCLSection() {
 
   return (
     <section
-      className="relative overflow-hidden"
-      style={{ borderTop: '1px solid var(--border-subtle)' }}
+      className="relative overflow-hidden section-edge"
     >
       {/* Background glow */}
       <div
@@ -203,12 +202,7 @@ export function WCLSection() {
               {AFRICAN_COUNTRIES.filter((c) => c.status === 'active').map((c) => (
                 <span
                   key={c.name}
-                  className="flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold"
-                  style={{
-                    border: '1px solid var(--border-green-strong)',
-                    background: 'var(--bg-green-tint-2)',
-                    color: 'var(--text-green)',
-                  }}
+                  className="tag tag-green text-[0.72rem]"
                 >
                   <img
                     src={flagUrl(c.code)}
@@ -219,7 +213,7 @@ export function WCLSection() {
                     style={{ borderRadius: '50%', display: 'block' }}
                   />
                   {c.name}
-                  <span className="text-xs" style={{ color: 'var(--color-green)' }}>
+                  <span className="text-[0.62rem]" style={{ color: 'var(--color-green)' }}>
                     ✦ Active Franchise
                   </span>
                 </span>
@@ -233,12 +227,7 @@ export function WCLSection() {
               {AFRICAN_COUNTRIES.filter((c) => c.status === 'potential').map((c) => (
                 <span
                   key={c.name}
-                  className="flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold"
-                  style={{
-                    border: '1px solid var(--border-subtle)',
-                    background: 'transparent',
-                    color: 'var(--text-secondary)',
-                  }}
+                  className="tag tag-quiet text-[0.72rem]"
                 >
                   <img
                     src={flagUrl(c.code)}
@@ -249,7 +238,7 @@ export function WCLSection() {
                     style={{ borderRadius: '50%', display: 'block', opacity: 0.85 }}
                   />
                   {c.name}
-                  <span className="text-xs" style={{ color: 'var(--text-faint)' }}>
+                  <span className="text-[0.62rem]" style={{ color: 'var(--text-faint)' }}>
                     Potential Market
                   </span>
                 </span>
@@ -325,7 +314,7 @@ export function WCLSection() {
                   >
                     {isHovered && (
                       <div
-                        className="whitespace-nowrap rounded-full text-xs font-bold"
+                        className="font-mono whitespace-nowrap text-[0.66rem] font-bold uppercase tracking-[0.1em]"
                         style={{
                           position: 'absolute',
                           bottom: '100%',

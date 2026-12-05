@@ -31,11 +31,11 @@ export function InvestmentPillars() {
   return (
     <div className="hairline-grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {INVESTMENT_PILLARS.map((card, i) => (
-        <div key={card.title} className="hairline-cell p-7">
-          <p className="font-mono mb-3 text-[0.68rem]" style={{ color: 'var(--text-gold)' }}>
+        <div key={card.title} className="hairline-cell p-8">
+          <p className="numeral mb-6 text-[3rem]">
             {String(i + 1).padStart(2, '0')}
           </p>
-          <h3 className="mb-2 font-display text-base font-black" style={{ color: 'var(--text-primary)' }}>{card.title}</h3>
+          <h3 className="mb-3 font-display text-xl font-black" style={{ color: 'var(--text-primary)' }}>{card.title}</h3>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{card.desc}</p>
         </div>
       ))}

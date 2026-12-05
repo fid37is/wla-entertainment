@@ -72,10 +72,11 @@ export default function InvestorSidebar() {
       {/* Mobile toggle */}
       <button
         onClick={() => setOpen(!open)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2"
-        style={{ background: 'var(--sidebar-bg)', border: '1px solid var(--sidebar-border)', color: 'var(--text-secondary)' }}
+        className="icon-btn lg:hidden fixed top-4 left-4 z-50"
+        aria-label="Toggle menu"
+        style={{ ['--icon-bg' as string]: 'var(--sidebar-bg)' }}
       >
-        {open ? <X size={22} /> : <Menu size={22} />}
+        {open ? <X size={20} /> : <Menu size={20} />}
       </button>
 
       {/* Sidebar */}
@@ -87,10 +88,10 @@ export default function InvestorSidebar() {
         <Link href="/portal/dashboard" className="flex items-center gap-3 mb-2">
           <WLALogo size={44} />
           <div>
-            <p className="font-display text-sm font-black leading-tight" style={{ color: 'var(--text-primary)' }}>
+            <p className="font-display text-xl font-black leading-none" style={{ color: 'var(--text-primary)' }}>
               WLA
             </p>
-            <p className="font-mono text-[9px] uppercase tracking-[0.1em] leading-tight" style={{ color: 'var(--text-gold)' }}>
+            <p className="font-mono mt-1 text-[0.58rem] uppercase tracking-[0.22em] leading-none" style={{ color: 'var(--text-gold)' }}>
               Investor Portal
             </p>
           </div>
@@ -99,7 +100,7 @@ export default function InvestorSidebar() {
         <div className="my-5" style={{ borderTop: '1px solid var(--sidebar-border)' }} />
 
         {/* Nav */}
-        <nav className="space-y-1 flex-1">
+        <nav className="flex-1 space-y-1.5">
           {navItems.map(item => {
             const Icon = item.icon
             const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
@@ -108,17 +109,8 @@ export default function InvestorSidebar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="font-mono flex items-center gap-3 px-4 py-3 text-[0.72rem] uppercase tracking-[0.04em] transition-all"
-                style={isActive ? {
-                  background: 'var(--bg-gold-tint)',
-                  color: 'var(--text-gold)',
-                  borderLeft: '2px solid var(--color-gold)',
-                } : {
-                  color: 'var(--text-muted)',
-                  borderLeft: '2px solid transparent',
-                }}
-                onMouseEnter={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = 'var(--sidebar-hover-bg)' }}
-                onMouseLeave={e => { if (!isActive) (e.currentTarget as HTMLElement).style.background = '' }}
+                aria-current={isActive ? 'page' : undefined}
+                className="side-link"
               >
                 <Icon size={16} className="flex-shrink-0" />
                 {item.label}
@@ -128,10 +120,10 @@ export default function InvestorSidebar() {
         </nav>
 
         {/* Access note */}
-        <div className="mb-4 p-4" style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}>
+        <div className="panel panel-gold mb-5 p-4">
           <div className="flex items-center gap-2 mb-1.5">
             <TrendingUp size={13} style={{ color: 'var(--text-gold)' }} />
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-gold)' }}>Read-Only Access</p>
+            <p className="font-mono text-[0.64rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-gold)' }}>Read-Only Access</p>
           </div>
           <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
             Real-time visibility into your WLA investment. Updated by the admin team.
@@ -141,10 +133,7 @@ export default function InvestorSidebar() {
         {/* Logout */}
         <button
           onClick={handleLogout}
-          className="font-mono flex items-center gap-3 px-4 py-3 text-[0.72rem] uppercase tracking-[0.04em] w-full transition-all"
-          style={{ color: 'var(--text-muted)', borderLeft: '2px solid transparent' }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'var(--sidebar-hover-bg)')}
-          onMouseLeave={e => (e.currentTarget.style.background = '')}
+          className="side-link"
         >
           <LogOut size={16} className="flex-shrink-0" />
           Logout

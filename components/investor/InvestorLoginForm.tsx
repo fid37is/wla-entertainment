@@ -75,6 +75,8 @@ export default function InvestorLoginForm() {
         className="hidden lg:flex lg:w-1/2 flex-col items-center justify-center p-16 relative overflow-hidden"
         style={{ background: 'var(--bg-gold-tint-2)', borderRight: '1px solid var(--border-gold)' }}
       >
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="hero-lanes pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
           className="pointer-events-none absolute inset-0"
           style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(234,179,8,0.1) 0%, transparent 70%)' }}
@@ -135,7 +137,7 @@ export default function InvestorLoginForm() {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label
-                className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2"
+                className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Email Address
@@ -152,7 +154,7 @@ export default function InvestorLoginForm() {
 
             <div>
               <label
-                className="font-mono block text-[0.68rem] uppercase tracking-[0.06em] mb-2"
+                className="font-mono block text-[0.68rem] uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--text-muted)' }}
               >
                 Password

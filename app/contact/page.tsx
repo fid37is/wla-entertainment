@@ -12,9 +12,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen" style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+    <div className="relative min-h-screen" style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
+      <div className="hero-grid pointer-events-none absolute inset-x-0 top-0 h-[720px]" aria-hidden="true" />
       <Navbar />
-      <main className="mx-auto max-w-7xl px-6 pt-28 pb-16">
+      <main className="relative mx-auto max-w-[83rem] px-6 pb-24 pt-32">
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16 lg:items-stretch">
 
@@ -23,10 +24,10 @@ export default function ContactPage() {
 
             {/* Top - heading */}
             <div>
-              <p className="eyebrow mb-2">Contact</p>
+              <p className="eyebrow mb-6">Contact</p>
               <h1
-                className="mb-4 font-display font-black leading-tight"
-                style={{ fontSize: 'clamp(2.5rem, 4vw, 4rem)', color: 'var(--text-primary)' }}
+                className="mb-6 font-display font-black leading-[0.98]"
+                style={{ fontSize: 'clamp(3.2rem, 6vw, 5.6rem)', color: 'var(--text-primary)' }}
               >
                 Get in Touch
               </h1>

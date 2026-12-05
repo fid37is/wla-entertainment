@@ -90,7 +90,7 @@ const structureLabel = (s: string) => ({
 // ─── Skeleton ─────────────────────────────────────────────────────────────────
 const Bone = ({ className = '' }: { className?: string }) => (
   <div
-    className={`rounded animate-pulse ${className}`}
+    className={`animate-pulse ${className}`}
     style={{ background: 'var(--bg-elevated)' }}
   />
 )
@@ -101,19 +101,19 @@ function DashboardSkeleton() {
       <div className="p-8 space-y-8">
         <div className="flex items-start justify-between">
           <div className="space-y-2"><Bone className="h-8 w-56" /><Bone className="h-4 w-40" /></div>
-          <Bone className="h-9 w-24 rounded-full" />
+          <Bone className="h-9 w-24" />
         </div>
-        <Bone className="h-28 w-full rounded-2xl" />
+        <Bone className="h-28 w-full" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[0,1,2].map(i => <Bone key={i} className="h-24 rounded-2xl" />)}
+          {[0,1,2].map(i => <Bone key={i} className="h-24" />)}
         </div>
-        <Bone className="h-48 rounded-2xl" />
+        <Bone className="h-48" />
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {[0,1,2,3,4].map(i => <Bone key={i} className="h-24 rounded-2xl" />)}
+          {[0,1,2,3,4].map(i => <Bone key={i} className="h-24" />)}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Bone className="h-64 rounded-2xl" />
-          <Bone className="h-64 rounded-2xl" />
+          <Bone className="h-64" />
+          <Bone className="h-64" />
         </div>
       </div>
     </div>
@@ -256,8 +256,7 @@ export default function InvestorDashboard() {
             <button
               onClick={() => loadAll(true)}
               disabled={refreshing}
-              className="flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-all hover:brightness-110 disabled:opacity-60"
-              style={{ background: 'var(--gradient-gold)', color: '#000' }}
+              className="btn-shear btn-shear-gold btn-sm"
             >
               <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
               {refreshing ? 'Refreshing…' : 'Refresh'}
@@ -266,8 +265,7 @@ export default function InvestorDashboard() {
 
           {/* ── Investment Summary Banner ── */}
           {investor && (
-            <div className="rounded-[--radius-2xl] p-6 mb-8"
-              style={{ background: 'var(--bg-gold-tint-2)', border: '1px solid var(--border-gold)', boxShadow: 'var(--shadow-gold)' }}>
+            <div className="panel panel-gold  p-6 mb-8">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {[
                   { label: 'Your Investment', value: investor.investment_amount ? fmt(investor.investment_amount) : '-' },
@@ -303,8 +301,7 @@ export default function InvestorDashboard() {
                     { label: 'Total Expenditure', value: fmt(financials.total_expenditure), icon: ArrowUpRight,  tokenColor: '#FB923C' },
                     { label: 'Net Profit',        value: fmt(financials.net_profit),        icon: DollarSign,    tokenColor: '#60A5FA' },
                   ].map(({ label, value, icon: Icon, tokenColor }) => (
-                    <div key={label} className="rounded-[--radius-2xl] p-5"
-                      style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+                    <div key={label} className="panel p-6">
                       <div className="flex items-center gap-2 mb-3">
                         <Icon size={16} style={{ color: tokenColor }} />
                         <p className="text-xs font-bold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{label}</p>
@@ -315,8 +312,7 @@ export default function InvestorDashboard() {
                 </div>
 
                 {/* Revenue breakdown */}
-                <div className="rounded-[--radius-2xl] p-6"
-                  style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+                <div className="panel panel-flat  p-6">
                   <h3 className="mb-5 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Revenue by Stream</h3>
                   <div className="space-y-4">
                     {[
@@ -334,8 +330,8 @@ export default function InvestorDashboard() {
                             <span style={{ color: 'var(--text-secondary)' }}>{label}</span>
                             <span className="font-bold" style={{ color: 'var(--text-primary)' }}>{fmt(value)}</span>
                           </div>
-                          <div className="h-1.5 w-full rounded-full" style={{ background: 'var(--border-subtle)' }}>
-                            <div className="h-1.5 rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: token }} />
+                          <div className="h-1.5 w-full" style={{ background: 'var(--border-subtle)' }}>
+                            <div className="h-1.5 transition-all duration-500" style={{ width: `${pct}%`, background: token, clipPath: 'polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%)' }} />
                           </div>
                         </div>
                       )
@@ -344,8 +340,7 @@ export default function InvestorDashboard() {
                 </div>
               </>
             ) : (
-              <div className="rounded-[--radius-2xl] p-8 text-center"
-                style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+              <div className="panel panel-flat  p-8 text-center">
                 <AlertCircle size={32} className="mx-auto mb-3" style={{ color: 'var(--border-medium)' }} />
                 <p className="font-medium" style={{ color: 'var(--text-secondary)' }}>Financial data will appear here</p>
                 <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
@@ -368,8 +363,7 @@ export default function InvestorDashboard() {
                 { label: 'Payments Confirmed',     value: ops?.total_payments_confirmed ?? '-', Icon: DollarSign },
                 { label: 'Zones with Applicants',  value: ops?.zones_active             ?? '-', Icon: MapPin },
               ].map(({ label, value, Icon }) => (
-                <div key={label} className="rounded-[--radius-2xl] p-4"
-                  style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+                <div key={label} className="panel panel-flat  p-4">
                   <Icon size={17} className="mb-2" style={{ color: 'var(--text-gold)' }} />
                   <p className="font-display text-2xl font-black" style={{ color: 'var(--text-primary)' }}>{value}</p>
                   <p className="text-xs mt-1 leading-tight" style={{ color: 'var(--text-muted)' }}>{label}</p>
@@ -381,8 +375,7 @@ export default function InvestorDashboard() {
           {/* ── Season + Milestones ── */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Season */}
-            <div className="rounded-[--radius-2xl] p-6"
-              style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+            <div className="panel panel-flat  p-6">
               <div className="flex items-center gap-2 mb-5">
                 <Calendar size={17} style={{ color: 'var(--text-gold)' }} />
                 <h2 className="font-display text-base font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -414,8 +407,7 @@ export default function InvestorDashboard() {
             </div>
 
             {/* Milestones */}
-            <div className="rounded-[--radius-2xl] p-6"
-              style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-subtle)' }}>
+            <div className="panel panel-flat  p-6">
               <div className="flex items-center gap-2 mb-5">
                 <Zap size={17} style={{ color: 'var(--text-gold)' }} />
                 <h2 className="font-display text-base font-bold" style={{ color: 'var(--text-primary)' }}>
@@ -425,12 +417,12 @@ export default function InvestorDashboard() {
               <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
                 {milestones.map((m, i) => (
                   <div key={m.id || i} className="flex items-start gap-3">
-                    <div className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full"
+                    <div className="mt-1.5 h-2.5 w-[3px] flex-shrink-0"
                       style={{ background: statusDot(m.status) }} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-medium truncate" style={{ color: 'var(--text-primary)' }}>{m.title}</p>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0"
+                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-[0.08em] flex-shrink-0"
                           style={{
                             background: 'var(--bg-surface-2)',
                             border: '1px solid var(--border-subtle)',
@@ -451,13 +443,11 @@ export default function InvestorDashboard() {
           </div>
 
           {/* ── Documents CTA ── */}
-          <div className="rounded-[--radius-2xl] p-6 mb-8"
-            style={{ background: 'var(--bg-gold-tint)', border: '1px solid var(--border-gold)' }}>
+          <div className="panel panel-gold  p-6 mb-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl"
-                  style={{ background: 'var(--bg-gold-tint-2)', border: '1px solid var(--border-gold)' }}>
-                  <FileText size={19} style={{ color: 'var(--text-gold)' }} />
+                <div className="icon-tile h-12 w-12">
+                  <FileText size={19} />
                 </div>
                 <div>
                   <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Your Documents</h3>
@@ -468,8 +458,7 @@ export default function InvestorDashboard() {
               </div>
               <Link
                 href="/portal/documents"
-                className="flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all hover:brightness-110 flex-shrink-0"
-                style={{ background: 'var(--gradient-gold)', color: '#000' }}
+                className="btn-shear btn-shear-gold btn-sm mr-3 flex-shrink-0"
               >
                 View Documents <ArrowUpRight size={14} />
               </Link>

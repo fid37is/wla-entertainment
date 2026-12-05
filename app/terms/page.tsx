@@ -24,7 +24,7 @@ function TermsList({ items }: { items: string[] }) {
     <ul className="space-y-2">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
-          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ background: 'var(--color-gold)' }} />
+          <span className="mt-[0.4rem] h-2.5 w-[3px] flex-shrink-0" style={{ background: 'var(--color-gold)', transform: 'skewX(var(--lean))' }} />
           {item}
         </li>
       ))}
@@ -36,7 +36,7 @@ export default function TermsPage() {
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
       <Navbar />
-      <main className="mx-auto max-w-7xl px-6 pb-24 pt-32">
+      <main className="mx-auto max-w-[83rem] px-6 pb-24 pt-32">
 
         <Link
           href="/"

@@ -56,7 +56,7 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="card-gold flex h-full min-h-[480px] flex-col items-center justify-center p-10 text-center">
+      <div className="panel panel-gold flex h-full min-h-[480px] flex-col items-center justify-center p-10 text-center">
         <CheckCircle size={48} className="mb-6" style={{ color: 'var(--text-gold)' }} strokeWidth={1.5} />
         <h3 className="mb-3 font-display text-2xl font-black" style={{ color: 'var(--text-primary)' }}>Message Sent</h3>
         <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
@@ -76,40 +76,24 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card p-8">
-      <h3 className="mb-6 font-display text-xl font-black" style={{ color: 'var(--text-primary)' }}>Send an Enquiry</h3>
+    <form onSubmit={handleSubmit} className="panel p-8 md:p-10">
+      <h3 className="mb-8 font-display text-3xl font-black" style={{ color: 'var(--text-primary)' }}>Send an Enquiry</h3>
 
       {/* Enquiry type */}
       <div className="mb-5">
-        <label className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label className="font-mono mb-3 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Enquiry Type
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-x-3 gap-y-3">
           {ENQUIRY_TYPES.map((t) => (
             <button
               key={t.value}
               type="button"
+              aria-pressed={type === t.value}
               onClick={() => setType(t.value)}
-              className="font-mono px-4 py-2 text-[0.68rem] uppercase tracking-[0.03em] transition-all"
-              style={type === t.value ? {
-                background: 'var(--color-gold)',
-                color: '#000',
-              } : {
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-muted)',
-              }}
-              onMouseEnter={e => {
-                if (type !== t.value) {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-medium)'
-                  ;(e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'
-                }
-              }}
-              onMouseLeave={e => {
-                if (type !== t.value) {
-                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'
-                  ;(e.currentTarget as HTMLElement).style.color = 'var(--text-muted)'
-                }
-              }}
+              className={`tag cursor-pointer transition-colors ${
+                type === t.value ? 'tag-gold' : 'tag-quiet hover:text-[color:var(--text-primary)]'
+              }`}
             >
               {t.label}
             </button>
@@ -119,7 +103,7 @@ export function ContactForm() {
 
       {/* Name */}
       <div className="mb-4">
-        <label htmlFor="name" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="name" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Full Name
         </label>
         <input id="name" name="name" type="text" required placeholder="Your full name" className="input-base" />
@@ -127,7 +111,7 @@ export function ContactForm() {
 
       {/* Email */}
       <div className="mb-4">
-        <label htmlFor="email" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="email" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Email Address
         </label>
         <input id="email" name="email" type="email" required placeholder="your@email.com" className="input-base" />
@@ -135,7 +119,7 @@ export function ContactForm() {
 
       {/* Organisation */}
       <div className="mb-4">
-        <label htmlFor="org" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="org" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Organisation <span className="normal-case font-normal" style={{ color: 'var(--text-faint)' }}>(optional)</span>
         </label>
         <input id="org" name="org" type="text" placeholder="Company or organisation" className="input-base" />
@@ -143,7 +127,7 @@ export function ContactForm() {
 
       {/* Message */}
       <div className="mb-6">
-        <label htmlFor="message" className="font-mono mb-1.5 block text-[0.68rem] uppercase tracking-[0.06em]" style={{ color: 'var(--text-muted)' }}>
+        <label htmlFor="message" className="font-mono mb-2 block text-[0.68rem] uppercase tracking-[0.18em]" style={{ color: 'var(--text-muted)' }}>
           Message
         </label>
         <textarea
@@ -156,7 +140,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="btn-shear btn-shear-gold w-full disabled:opacity-60"
+        className="btn-shear btn-shear-gold w-full"
       >
         {loading ? 'Sending…' : (<>Send Enquiry <ArrowUpRight size={16} /></>)}
       </button>

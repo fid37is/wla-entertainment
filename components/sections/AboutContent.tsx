@@ -91,19 +91,7 @@ function TribeCard({ member, onOpen }: { member: TribeMember; onOpen: (m: TribeM
     <button
       type="button"
       onClick={() => onOpen(member)}
-      className="flex flex-col overflow-hidden text-left transition-all"
-      style={{
-        border: '1px solid var(--border-subtle)',
-        background: 'var(--bg-surface)',
-      }}
-      onMouseEnter={e => {
-        ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-gold)'
-        ;(e.currentTarget as HTMLElement).style.transform = 'translateY(-3px)'
-      }}
-      onMouseLeave={e => {
-        ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--border-subtle)'
-        ;(e.currentTarget as HTMLElement).style.transform = 'translateY(0)'
-      }}
+      className="panel panel-reveal flex flex-col text-left"
     >
       {/* Photo zone - unchanged dimensions */}
       <div
@@ -140,14 +128,14 @@ function TribeCard({ member, onOpen }: { member: TribeMember; onOpen: (m: TribeM
       {/* Text zone - role + name only */}
       <div className="flex flex-col p-5">
         <p
-          className="font-mono mb-1 text-[0.62rem] uppercase tracking-[0.05em]"
+          className="font-mono mb-1.5 text-[0.62rem] uppercase tracking-[0.14em]"
           style={{ color: 'var(--text-gold)' }}
         >
           {member.role}
         </p>
         <h3
           className="font-display font-black leading-snug"
-          style={{ fontSize: '1.05rem', color: 'var(--text-primary)' }}
+          style={{ fontSize: '1.2rem', color: 'var(--text-primary)' }}
         >
           {member.name}
         </h3>
@@ -198,7 +186,7 @@ function TribeSheet({ member, onClose }: { member: TribeMember | null; onClose: 
           {/* Drag handle */}
           <div className="flex justify-center pt-3">
             <div
-              className="h-1 w-10 rounded-full"
+              className="h-1 w-10"
               style={{ background: 'var(--border-medium)' }}
             />
           </div>
@@ -208,8 +196,7 @@ function TribeSheet({ member, onClose }: { member: TribeMember | null; onClose: 
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full transition-colors"
-            style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}
+            className="icon-btn absolute right-4 top-4 z-10 h-9 w-9"
           >
             <X size={16} />
           </button>
@@ -290,7 +277,8 @@ export function AboutContent() {
       <main>
 
         {/* ── Hero ──────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden px-6 pb-16 pt-32">
+        <section className="relative overflow-hidden px-6 pb-20 pt-32">
+          <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div
             className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 opacity-40"
             style={{ background: 'radial-gradient(ellipse, rgba(234,179,8,0.09) 0%, transparent 70%)' }}
@@ -299,9 +287,9 @@ export function AboutContent() {
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
               <div>
-                <p className="eyebrow mb-4">About WLA</p>
+                <p className="eyebrow mb-6">About WLA</p>
                 <h1
-                  className="mb-6 font-display font-black leading-tight"
+                  className="mb-8 font-display font-black leading-[0.98]"
                   style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: 'var(--text-primary)' }}
                 >
                   Built to Own Africa&apos;s
@@ -314,7 +302,7 @@ export function AboutContent() {
                   adaptation of a Western format - an original African format, built to travel.
                 </p>
               </div>
-              <div className="relative z-0 flex items-center justify-center">
+              <div className="panel relative z-0 flex items-center justify-center overflow-visible">
                 <AfricaMap />
               </div>
             </div>
@@ -322,12 +310,12 @@ export function AboutContent() {
         </section>
 
         {/* ── Why This Exists ───────────────────────────────────────────────── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow mb-6" style={{ justifyContent: 'center' }}>Why This Exists</p>
             <blockquote
               className="mb-8 font-display font-black"
-              style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', color: 'var(--text-primary)' }}
+              style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.8rem)', lineHeight: 1.02, color: 'var(--text-primary)' }}
             >
               &ldquo;What does a person become when they stop believing they can?&rdquo;
             </blockquote>
@@ -344,13 +332,13 @@ export function AboutContent() {
         </section>
 
         {/* ── The Company ───────────────────────────────────────────────────── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
               <div>
-                <p className="eyebrow mb-4">The Company</p>
+                <p className="eyebrow mb-5">The Company</p>
                 <h2
-                  className="mb-6 font-display text-3xl font-black md:text-4xl"
+                  className="mb-7 font-display text-4xl font-black md:text-6xl"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   What WLA Entertainment Is
@@ -371,10 +359,7 @@ export function AboutContent() {
                 </div>
               </div>
 
-              <div
-                className="p-6"
-                style={{ border: '1px solid var(--border-gold)', background: 'var(--bg-gold-tint)' }}
-              >
+              <div className="panel panel-gold p-7">
                 <div
                   className="mb-5 flex items-center gap-4 pb-5"
                   style={{ borderBottom: '1px solid var(--border-subtle)' }}
@@ -388,7 +373,7 @@ export function AboutContent() {
                       {COMPANY.name}
                     </p>
                     <p
-                      className="font-mono text-[0.68rem] uppercase tracking-[0.06em]"
+                      className="font-mono mt-1 text-[0.62rem] uppercase tracking-[0.2em]"
                       style={{ color: 'var(--text-gold)' }}
                     >
                       Warriors League Africa
@@ -417,15 +402,15 @@ export function AboutContent() {
         </section>
 
         {/* ── The Tribe ─────────────────────────────────────────────────────── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-7xl">
 
             {/* Section header */}
             <div className="mb-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow mb-2">People</p>
+                <p className="eyebrow mb-4">People</p>
                 <h2
-                  className="font-display text-3xl font-black md:text-4xl"
+                  className="font-display text-4xl font-black md:text-6xl"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   The Tribe
@@ -440,10 +425,7 @@ export function AboutContent() {
             </div>
 
             {/* Founder - full-width featured card, unchanged */}
-            <div
-              className="mb-8 overflow-hidden"
-              style={{ border: '1px solid var(--border-gold)', background: 'var(--bg-gold-tint)' }}
-            >
+            <div className="panel panel-gold mb-8">
               <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr]">
                 {/* Photo */}
                 <div
@@ -536,10 +518,10 @@ export function AboutContent() {
         </section>
 
         {/* ── CTA ───────────────────────────────────────────────────────────── */}
-        <section className="px-6 py-20" style={{ borderTop: '1px solid var(--border-subtle)' }}>
+        <section className="px-6 py-20 section-edge">
           <div className="mx-auto max-w-3xl text-center">
             <h2
-              className="mb-4 font-display text-3xl font-black md:text-4xl"
+              className="mb-5 font-display text-4xl font-black md:text-6xl"
               style={{ color: 'var(--text-primary)' }}
             >
               Back the founding team
@@ -548,7 +530,7 @@ export function AboutContent() {
               Series A - NGN 800M is open. The investor who backs WLA at Series A buys the
               continent&apos;s first obstacle sports IP at its founding price.
             </p>
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
               <Link href="/investors" className="btn-shear btn-shear-gold">
                 View Investment Case <ArrowUpRight size={16} />
               </Link>
