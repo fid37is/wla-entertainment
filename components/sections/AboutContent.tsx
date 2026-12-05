@@ -530,7 +530,7 @@ export function AboutContent() {
               Series A - NGN 800M is open. The investor who backs WLA at Series A buys the
               continent&apos;s first obstacle sports IP at its founding price.
             </p>
-            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link href="/investors" className="btn-shear btn-shear-gold">
                 View Investment Case <ArrowUpRight size={16} />
               </Link>

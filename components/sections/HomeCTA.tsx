@@ -39,7 +39,7 @@ export function HomeCTA() {
               We handle every enquiry directly through the founding team - franchise
               licensing, sponsorship, broadcasting, or media.
             </p>
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
               <Link href="/contact" className="btn-ghost-shear">
                 Contact Page <ArrowUpRight size={14} />
               </Link>

@@ -95,7 +95,7 @@ function ViewerPane({
               {doc?.title ?? ''}
             </h3>
           </div>
-          <div className="flex flex-shrink-0 items-center gap-6">
+          <div className="flex flex-shrink-0 items-center gap-3">
             {doc?.file_url && (
               <a
                 href={doc.file_url}
@@ -250,7 +250,7 @@ function DocumentRequestForm({ investorEmail }: { investorEmail: string }) {
               className="input-base resize-none"
             />
           </div>
-          <div className="flex gap-7 pt-2">
+          <div className="flex gap-4 pt-2">
             <button
               type="button"
               onClick={() => setOpen(false)}
@@ -337,7 +337,7 @@ function DocCard({
           </span>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3">
           {doc.file_url ? (
             <>
               {/* View */}

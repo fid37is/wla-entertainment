@@ -77,7 +77,7 @@ export function Navbar() {
         </div>
 
         {/* Desktop right controls */}
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <button
             onClick={toggle}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
@@ -86,7 +86,7 @@ export function Navbar() {
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
-          <a href="/portal/login" className="btn-shear btn-shear-gold btn-sm mr-3">
+          <a href="/portal/login" className="btn-shear btn-shear-gold btn-sm">
             Investor Portal <ArrowUpRight size={14} />
           </a>
         </div>

@@ -458,7 +458,7 @@ export default function InvestorDashboard() {
               </div>
               <Link
                 href="/portal/documents"
-                className="btn-shear btn-shear-gold btn-sm mr-3 flex-shrink-0"
+                className="btn-shear btn-shear-gold btn-sm flex-shrink-0"
               >
                 View Documents <ArrowUpRight size={14} />
               </Link>
