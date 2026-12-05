@@ -79,7 +79,7 @@ export default function InvestorsPage() {
                   the format to local partners across the continent - earning format fees and royalties with
                   minimal incremental cost. Investors back the format owner. The franchise travels.
                 </p>
-                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-6">
+                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-4">
                   <a
                     href={`mailto:${COMPANY.email.investors}?subject=WLA Series A - IM Request`}
                     className="btn-shear btn-shear-gold"
@@ -282,7 +282,7 @@ export default function InvestorsPage() {
               ))}
             </div>
 
-            <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-center sm:gap-8">
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <a
                 href={`mailto:${COMPANY.email.investors}?subject=WLA Series A - IM Request`}
                 className="btn-shear btn-shear-gold"

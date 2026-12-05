@@ -57,14 +57,21 @@ const FRANCHISES: Franchise[] = [
 
 // ─── Tile URLs ───────────────────────────────────────────────────────────────
 
+// CARTO raster basemaps need a free API key (https://carto.com/basemaps/apikey).
+// Put it in NEXT_PUBLIC_CARTO_KEY — .env.local locally, and the hosting
+// environment variables for the live site. Without it, tiles show a watermark.
+const CARTO_KEY = process.env.NEXT_PUBLIC_CARTO_KEY ?? ''
+const carto = (style: string) =>
+  `https://basemaps.cartocdn.com/rastertiles/${style}/{z}/{x}/{y}.png?key=${CARTO_KEY}`
+
 const TILES = {
   dark: {
-    base:   'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',
-    labels: 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',
+    base:   carto('dark_nolabels'),
+    labels: carto('dark_only_labels'),
   },
   light: {
-    base:   'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-    labels: 'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',
+    base:   carto('light_nolabels'),
+    labels: carto('light_only_labels'),
   },
 } as const
 
@@ -283,12 +290,10 @@ export function AfricaMap() {
     const tiles = isDark ? TILES.dark : TILES.light
 
     baseTileRef.current = L.tileLayer(tiles.base, {
-      subdomains: 'abcd',
       maxZoom: 6,
     }).addTo(map)
 
     labelTileRef.current = L.tileLayer(tiles.labels, {
-      subdomains: 'abcd',
       maxZoom: 6,
       opacity: 0.45,
     }).addTo(map)
@@ -437,6 +442,18 @@ export function AfricaMap() {
       <div className="relative h-full w-full overflow-hidden" style={{ aspectRatio: '4 / 3' }}>
 
         <div ref={mapRef} className="absolute inset-0" />
+
+        {/* Attribution — required by CARTO's free basemap terms */}
+        <p className="absolute bottom-1 right-2 z-20 text-[9px] text-[var(--text-faint)]">
+          ©{' '}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+            OpenStreetMap contributors
+          </a>{' '}
+          ©{' '}
+          <a href="https://carto.com/attribution" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+            CARTO
+          </a>
+        </p>
 
         {/* Legend + open-licensing note */}
         <div className="absolute bottom-4 left-1/2 z-20 flex w-full -translate-x-1/2 flex-col items-center gap-2 px-4">

@@ -95,7 +95,7 @@ export function HeroSection() {
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col gap-4 sm:flex-row sm:gap-8" style={fade(760)}>
+            <div className="flex flex-col gap-4 sm:flex-row" style={fade(760)}>
               <Link href="/investors" className="btn-shear btn-shear-gold group">
                 View Investment Case
                 <ArrowUpRight size={16} />
